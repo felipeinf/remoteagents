@@ -1,0 +1,43 @@
+{
+  "name": "remoteagents",
+  "version": "0.1.0",
+  "description": "Remote Claude Code sessions via Telegram and other connectors.",
+  "type": "module",
+  "bin": {
+    "remoteagents": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/chmod-bin.mjs",
+    "dev": "tsx src/cli.ts",
+    "start": "node dist/cli.js start",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "remoteagents",
+    "claude-code",
+    "telegram-bot",
+    "remote-agent",
+    "cli"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@nodeterm/sdk": "^1.0.0",
+    "commander": "^12.1.0",
+    "telegraf": "^4.16.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.25",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
